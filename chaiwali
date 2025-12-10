@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Gamer Girl ♡</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1a002d, #000);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Neon Text */
+    .neon {
+      font-size: 2.8rem;
+      text-align: center;
+      margin-top: 50px;
+      color: #ff4dff;
+      text-shadow: 0 0 10px #ff4dff, 0 0 20px #ff4dff, 0 0 40px #ff00ff;
+    }
+
+    /* Center Box */
+    .box {
+      width: 80%;
+      max-width: 600px;
+      margin: 40px auto;
+      background: rgba(255, 0, 255, 0.07);
+      border: 2px solid #ff00ff55;
+      padding: 25px;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 20px #ff00ff55;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Button */
+    .tap-btn {
+      display: block;
+      margin: 25px auto;
+      padding: 14px 35px;
+      font-size: 1.2rem;
+      color: #fff;
+      background: linear-gradient(45deg, #ff00ff, #7700ff);
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ff00ff;
+      transition: 0.2s;
+    }
+
+    .tap-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #ff00ff;
+    }
+
+    /* Hidden Message */
+    #msg {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.3rem;
+      text-align: center;
+      color: #ff9dff;
+      line-height: 1.8;
+    }
+
+    /* Glowing Heart */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: #ff00e6;
+      font-size: 18px;
+      animation: fall 4s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="neon">For My Gamer Girl 🎮💜</h1>
+
+  <!-- BIG FULL-SCREEN CONTROLLER -->
+  <div id="bigController" style="position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:#000; z-index:9999; cursor:pointer;">
+      <img src="https://pngimg.com/uploads/gamepad/gamepad_PNG90.png" style="width:80vw; max-width:500px; transition:0.6s; filter:drop-shadow(0 0 25px #ff00ff);" id="controllerImg" />
+      <div style="position:absolute; bottom:30px; color:#ff9dff; font-size:1.3rem;">Tap the controller, Chaiwali 🎮</div>
+  </div>
+
+  <div class="box">
+    <p style="text-align:center; font-size:1.2rem;">
+      🎮 Tap the <strong>Start</strong> button, Chaiwali... your Player 2 is waiting.
+    </p>
+
+    <button class="tap-btn" onclick="revealMsg()">Start 🎮</button>
+
+    <div id="msg">
+      <strong>Hii Chaiwali… 💗</strong><br><br>
+      Me jaanta hu ki tumhe bhi ye sab chizo ka shauk hai… jacket lena, chocolate ka guldasta n all…<br><br>
+      Lekin babe, me yahi bolunga ki abhi meri financial condition utni achhi nahi hai…<br>
+      <strong>Par me promise karta hu</strong> — jis din me kamaunga na, uss din dekhna…<br>
+      Tum soch bhi nahi sakti kya‑kya hoga. 💜<br><br>
+      Bas meri yahi hope rahegi ki mere se jitna ho sake, me utna tumhare liye karu.<br><br>
+      Thank you meri life me aane ke liye…<br>
+      <strong>I love you so much. 💗</strong><br><br>
+      And one more thing…<br>
+      Kya tum iss jabra fan Spider‑Man ki <strong>Gwen</strong> banna chahogi?<br>
+      <strong>Would you like to be completely mine, baby? 💜🎮</strong>
+    </div>
+  </div>
+
+  <script>
+    function revealMsg() {
+      document.getElementById('msg').style.display = 'block';
+    }
+
+    // Controller split animation
+    const controller = document.getElementById('bigController');
+    const img = document.getElementById('controllerImg');
+
+    controller.onclick = () => {
+      img.style.transform = 'scale(1.1)';
+      setTimeout(()=>{
+        img.style.transform = 'translateX(-200px) rotate(-25deg)';
+      },200);
+      setTimeout(()=>{
+        img.style.transform = 'translateX(200px) rotate(25deg)';
+      },400);
+      setTimeout(()=>{
+        controller.style.display='none';
+        document.getElementById('msg').style.display='block';
+      },900);
+    }
+
+    // Floating heart spam
+    setInterval(() => {
+      let heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '💗';
+      heart.style.left = Math.random() * 100 + 'vw';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 4000);
+    }, 400);
+  </script>
+
+  <!-- Loading Screen -->
+  <div id="loading" style="position:fixed; inset:0; background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:9999;">
+    <div style="font-size:3rem; animation:spin 1.5s linear infinite;">🎮</div>
+    <p style="margin-top:15px; color:#ff9dff; font-size:1.2rem;">Loading Game...</p>
+  </div>
+
+  <style>
+    @keyframes spin {
+      from {transform:rotate(0deg);} to {transform:rotate(360deg);}
+    }
+    .controller-anim {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 2rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% {transform:translateY(0);} 50% {transform:translateY(-10px);}
+    }
+  </style>
+
+  <div class="controller-anim">🎮</div>
+
+  <script>
+    // Hide loading screen after 2 seconds
+    setTimeout(()=>{
+      document.getElementById('loading').style.display='none';
+    },2000);
+  </script>
+
+</body>
+</html>
